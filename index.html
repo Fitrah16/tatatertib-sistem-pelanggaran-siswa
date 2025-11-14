@@ -1,0 +1,1860 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pelanggaran Siswa - SDN 008 Purnama</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .gradient-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .gradient-warning {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .gradient-danger {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .gradient-purple {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 100%);
+        }
+        .gradient-blue {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+        }
+        .gradient-orange {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+        }
+        .gradient-pink {
+            background: linear-gradient(135deg, #fdbb2d 0%, #22c1c3 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .hover-scale {
+            transition: transform 0.2s ease-in-out;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+        .shadow-colorful {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 0 20px rgba(102, 126, 234, 0.1);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        .stat-card-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .stat-card-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .stat-card-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .stat-card-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .table-gradient {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full gradient-bg"><!-- Login Screen -->
+  <div id="loginScreen" class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+   <div class="max-w-md w-full space-y-8 glass-effect p-8 rounded-xl shadow-colorful hover-scale">
+    <div class="text-center">
+     <div class="w-20 h-20 mx-auto mb-4 rounded-full gradient-card flex items-center justify-center"><span class="text-3xl">🏫</span>
+     </div>
+     <h1 class="mt-4 text-4xl font-bold text-white" style="text-shadow: 3px 3px 0px #667eea, 6px 6px 0px #764ba2, 9px 9px 10px rgba(0,0,0,0.3); transform: perspective(500px) rotateX(15deg);">TATA TERTIB</h1>
+     <h2 id="schoolTitle" class="mt-2 text-3xl font-bold text-white" style="text-shadow: 2px 2px 0px #667eea, 4px 4px 0px #764ba2, 6px 6px 8px rgba(0,0,0,0.3); transform: perspective(500px) rotateX(15deg);">SDN 008 PURNAMA</h2>
+     <p class="mt-3 text-lg font-medium text-white/90 drop-shadow">Sistem Pencatatan Pelanggaran Siswa</p><!-- Menu Tata Tertib Button -->
+     <div class="mt-6"><button id="showRulesBtn" class="btn-gradient px-6 py-3 rounded-lg text-white font-medium text-sm hover:scale-105 transition-all shadow-lg"> 📋 Lihat Tata Tertib Lengkap </button>
+     </div>
+    </div>
+    <form id="loginForm" class="mt-8 space-y-6">
+     <div><label for="userType" class="block text-sm font-medium text-white/90">Masuk Sebagai</label> <select id="userType" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Pilih Jenis Pengguna</option> <option value="admin" class="text-gray-800">Admin/Guru</option> <option value="parent" class="text-gray-800">Orang Tua</option> </select>
+     </div>
+     <div id="adminFields" class="hidden space-y-4">
+      <div><label for="username" class="block text-sm font-medium text-white/90">Username</label> <input id="username" name="username" type="text" class="mt-1 appearance-none relative block w-full px-3 py-2 bg-white/20 border border-white/30 placeholder-white/60 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 focus:z-10 sm:text-sm backdrop-blur-sm" placeholder="Masukkan username">
+      </div>
+      <div><label for="password" class="block text-sm font-medium text-white/90">Password</label> <input id="password" name="password" type="password" class="mt-1 appearance-none relative block w-full px-3 py-2 bg-white/20 border border-white/30 placeholder-white/60 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 focus:z-10 sm:text-sm backdrop-blur-sm" placeholder="Masukkan password">
+      </div>
+     </div>
+     <div id="parentFields" class="hidden">
+      <div><label for="studentSelect" class="block text-sm font-medium text-white/90">Pilih Nama Anak</label> <select id="studentSelect" class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Pilih Nama Anak</option> </select>
+      </div>
+     </div>
+     <div><button type="submit" id="loginBtn" class="btn-gradient group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/50"> <span id="loginBtnText">Masuk</span> <span id="loginLoader" class="loading hidden ml-2"></span> </button>
+     </div>
+    </form>
+    <div class="text-center text-xs text-white/70 space-y-2">
+     <div>
+      Orang Tua: Pilih nama anak untuk melihat data pelanggaran
+     </div>
+     <div class="mt-4 space-y-3">
+      <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm">
+       <div class="text-sm font-medium text-white/90 mb-2">
+        📋 Jenis Pelanggaran &amp; Poin:
+       </div>
+       <div class="grid grid-cols-1 gap-1 text-xs text-white/80">
+        <div class="flex justify-between"><span>• Terlambat</span> <span>5 poin</span>
+        </div>
+        <div class="flex justify-between"><span>• Tidak membawa buku</span> <span>5 poin</span>
+        </div>
+        <div class="flex justify-between"><span>• Tidak mengerjakan PR</span> <span>10 poin</span>
+        </div>
+        <div class="flex justify-between"><span>• Tidak memakai seragam lengkap</span> <span>10 poin</span>
+        </div>
+        <div class="flex justify-between"><span>• Ribut di kelas</span> <span>15 poin</span>
+        </div>
+        <div class="flex justify-between"><span>• Membolos</span> <span>20 poin</span>
+        </div>
+        <div class="flex justify-between"><span>• Tidak sopan kepada guru</span> <span>20 poin</span>
+        </div>
+        <div class="flex justify-between"><span>• Berkelahi</span> <span>25 poin</span>
+        </div>
+       </div>
+      </div>
+      <div class="p-3 bg-gradient-to-r from-red-500/20 to-orange-500/20 rounded-lg backdrop-blur-sm border border-red-300/30">
+       <div class="text-sm font-medium text-white/90 mb-2 flex items-center"><span class="mr-2">⚠️</span> Ketentuan Sanksi Berdasarkan Poin:
+       </div>
+       <div class="grid grid-cols-1 gap-1 text-xs text-white/80">
+        <div class="flex justify-between items-center py-1"><span class="flex items-center"> <span class="w-2 h-2 bg-yellow-400 rounded-full mr-2"></span> 25 poin </span> <span>Pemanggilan siswa</span>
+        </div>
+        <div class="flex justify-between items-center py-1"><span class="flex items-center"> <span class="w-2 h-2 bg-orange-400 rounded-full mr-2"></span> 50 poin </span> <span>Pemanggilan Orang Tua</span>
+        </div>
+        <div class="flex justify-between items-center py-1"><span class="flex items-center"> <span class="w-2 h-2 bg-red-400 rounded-full mr-2"></span> 75 poin </span> <span>Skorsing</span>
+        </div>
+        <div class="flex justify-between items-center py-1"><span class="flex items-center"> <span class="w-2 h-2 bg-red-600 rounded-full mr-2"></span> 100 poin </span> <span>Tindak lanjut keputusan sekolah</span>
+        </div>
+       </div>
+       <div class="mt-2 pt-2 border-t border-white/20">
+        <div class="text-xs text-white/70 italic">
+         💡 Notifikasi otomatis akan muncul di akun orang tua saat poin tercapai
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Main Application -->
+  <div id="mainApp" class="hidden min-h-full"><!-- Header -->
+   <header class="glass-effect shadow-colorful border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center py-4">
+      <div class="flex items-center space-x-4">
+       <div class="w-12 h-12 rounded-full gradient-card flex items-center justify-center"><span class="text-xl">🏫</span>
+       </div>
+       <div>
+        <h1 id="mainTitle" class="text-2xl font-bold text-white drop-shadow-lg">SDN 008 Purnama</h1>
+        <p class="text-sm text-white/80">Sistem Pencatatan Pelanggaran Siswa</p>
+       </div>
+      </div>
+      <div class="flex items-center space-x-4">
+       <div id="userInfo" class="text-sm text-white/90 bg-white/10 px-3 py-2 rounded-lg backdrop-blur-sm"><span id="adminName">Admin</span> <span id="parentInfo" class="hidden">Orang Tua - <span id="parentChildName"></span></span>
+       </div><button id="logoutBtn" class="gradient-danger text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:scale-105 hover:shadow-lg"> Keluar </button>
+      </div>
+     </div>
+    </div>
+   </header><!-- Navigation Tabs -->
+   <nav class="glass-effect border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div id="adminTabs" class="flex space-x-8"><button class="nav-tab active border-b-2 border-white py-4 px-1 text-sm font-medium text-white bg-white/10 rounded-t-lg" data-tab="violations"> 📊 Data Pelanggaran </button> <button class="nav-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 rounded-t-lg transition-all" data-tab="add"> ➕ Tambah Pelanggaran </button> <button class="nav-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 rounded-t-lg transition-all" data-tab="delete"> 🗑️ Hapus Pelanggaran </button> <button class="nav-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 rounded-t-lg transition-all" data-tab="statistics"> 📈 Statistik </button>
+     </div>
+     <div id="parentTabs" class="flex space-x-8 hidden"><button class="nav-tab active border-b-2 border-white py-4 px-1 text-sm font-medium text-white bg-white/10 rounded-t-lg" data-tab="violations"> 👶 Data Pelanggaran Anak </button> <button class="nav-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 rounded-t-lg transition-all" data-tab="statistics"> 📊 Statistik Anak </button>
+     </div>
+    </div>
+   </nav><!-- Content Area -->
+   <main class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8"><!-- Data Pelanggaran Tab -->
+    <div id="violationsTab" class="tab-content">
+     <div class="glass-effect shadow-colorful rounded-lg hover-scale">
+      <div class="px-6 py-4 border-b border-white/20">
+       <h3 class="text-lg font-medium text-white flex items-center"><span class="mr-2">📋</span> Data Pelanggaran Siswa</h3>
+       <div class="mt-4 flex flex-col sm:flex-row gap-4"><input type="text" id="searchInput" placeholder="Cari nama siswa..." class="flex-1 px-3 py-2 bg-white/20 border border-white/30 rounded-md focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white placeholder-white/60 backdrop-blur-sm"> <select id="filterStatus" class="px-3 py-2 bg-white/20 border border-white/30 rounded-md focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Semua Status</option> <option value="aktif" class="text-gray-800">Aktif</option> <option value="selesai" class="text-gray-800">Selesai</option> </select>
+       </div>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="min-w-full divide-y divide-white/20">
+        <thead class="bg-white/10">
+         <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Nama Siswa</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Pelanggaran</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Poin</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Tanggal</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Status</th>
+          <th id="tableHeaderAction" class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Aksi</th>
+         </tr>
+        </thead>
+        <tbody id="violationsTableBody" class="table-gradient divide-y divide-white/20"><!-- Data akan dimuat di sini -->
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div><!-- Tambah Pelanggaran Tab -->
+    <div id="addTab" class="tab-content hidden">
+     <div class="glass-effect shadow-colorful rounded-lg p-6 hover-scale">
+      <h3 class="text-lg font-medium text-white mb-6 flex items-center"><span class="mr-2">➕</span> Tambah Pelanggaran Baru</h3>
+      <form id="addViolationForm" class="space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div><label for="studentName" class="block text-sm font-medium text-white/90">Nama Siswa</label> <select id="studentName" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Pilih Siswa</option> </select>
+        </div>
+        <div><label for="violationType" class="block text-sm font-medium text-white/90">Jenis Pelanggaran</label> <select id="violationType" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Pilih Pelanggaran</option> <option value="Terlambat" data-poin="5" class="text-gray-800">Terlambat (5 poin)</option> <option value="Tidak mengerjakan PR" data-poin="10" class="text-gray-800">Tidak mengerjakan PR (10 poin)</option> <option value="Tidak membawa buku" data-poin="5" class="text-gray-800">Tidak membawa buku (5 poin)</option> <option value="Ribut di kelas" data-poin="15" class="text-gray-800">Ribut di kelas (15 poin)</option> <option value="Tidak memakai seragam lengkap" data-poin="10" class="text-gray-800">Tidak memakai seragam lengkap (10 poin)</option> <option value="Berkelahi" data-poin="25" class="text-gray-800">Berkelahi (25 poin)</option> <option value="Membolos" data-poin="20" class="text-gray-800">Membolos (20 poin)</option> <option value="Tidak sopan kepada guru" data-poin="20" class="text-gray-800">Tidak sopan kepada guru (20 poin)</option> </select>
+        </div>
+        <div><label for="violationPoints" class="block text-sm font-medium text-white/90">Poin Pelanggaran</label> <input type="number" id="violationPoints" readonly class="mt-1 block w-full px-3 py-2 bg-white/10 border border-white/30 rounded-md shadow-sm text-white backdrop-blur-sm">
+        </div>
+        <div><label for="violationDate" class="block text-sm font-medium text-white/90">Tanggal Pelanggaran</label> <input type="date" id="violationDate" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm">
+        </div>
+       </div>
+       <div><label for="violationDescription" class="block text-sm font-medium text-white/90">Keterangan</label> <textarea id="violationDescription" rows="3" class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white placeholder-white/60 backdrop-blur-sm" placeholder="Keterangan tambahan (opsional)"></textarea>
+       </div>
+       <div class="flex justify-end"><button type="submit" id="addViolationBtn" class="btn-gradient px-6 py-3 rounded-md text-sm font-medium text-white"> <span id="addViolationBtnText">💾 Simpan Pelanggaran</span> <span id="addViolationLoader" class="loading hidden ml-2"></span> </button>
+       </div>
+      </form>
+     </div>
+    </div><!-- Hapus Pelanggaran Tab -->
+    <div id="deleteTab" class="tab-content hidden">
+     <div class="glass-effect shadow-colorful rounded-lg p-6 hover-scale">
+      <h3 class="text-lg font-medium text-white mb-6 flex items-center"><span class="mr-2">🗑️</span> Hapus Pelanggaran Siswa</h3><!-- Filter Section -->
+      <div class="mb-6 p-4 bg-white/10 rounded-lg backdrop-blur-sm">
+       <h4 class="text-md font-medium text-white/90 mb-4 flex items-center"><span class="mr-2">🔍</span> Filter Data Pelanggaran</h4>
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div><label for="deleteSearchInput" class="block text-sm font-medium text-white/90 mb-2">Cari Nama Siswa</label> <input type="text" id="deleteSearchInput" placeholder="Ketik nama siswa..." class="w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white placeholder-white/60 backdrop-blur-sm">
+        </div>
+        <div><label for="deleteFilterStatus" class="block text-sm font-medium text-white/90 mb-2">Status Pelanggaran</label> <select id="deleteFilterStatus" class="w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Semua Status</option> <option value="aktif" class="text-gray-800">Aktif</option> <option value="selesai" class="text-gray-800">Selesai</option> </select>
+        </div>
+        <div><label for="deleteFilterViolation" class="block text-sm font-medium text-white/90 mb-2">Jenis Pelanggaran</label> <select id="deleteFilterViolation" class="w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Semua Jenis</option> <option value="Terlambat" class="text-gray-800">Terlambat</option> <option value="Tidak mengerjakan PR" class="text-gray-800">Tidak mengerjakan PR</option> <option value="Tidak membawa buku" class="text-gray-800">Tidak membawa buku</option> <option value="Ribut di kelas" class="text-gray-800">Ribut di kelas</option> <option value="Tidak memakai seragam lengkap" class="text-gray-800">Tidak memakai seragam lengkap</option> <option value="Berkelahi" class="text-gray-800">Berkelahi</option> <option value="Membolos" class="text-gray-800">Membolos</option> <option value="Tidak sopan kepada guru" class="text-gray-800">Tidak sopan kepada guru</option> </select>
+        </div>
+       </div>
+       <div class="mt-4 flex flex-col sm:flex-row gap-3"><button id="clearFiltersBtn" class="gradient-purple text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:scale-105 hover:shadow-lg"> 🔄 Reset Filter </button>
+        <div class="flex-1"></div>
+        <div class="text-sm text-white/80 bg-white/10 px-3 py-2 rounded-md backdrop-blur-sm"><span id="deleteResultCount">0</span> data ditemukan
+        </div>
+       </div>
+      </div><!-- Bulk Actions -->
+      <div class="mb-6 p-4 bg-white/10 rounded-lg backdrop-blur-sm">
+       <h4 class="text-md font-medium text-white/90 mb-4 flex items-center"><span class="mr-2">⚡</span> Aksi Massal</h4>
+       <div class="flex flex-col sm:flex-row gap-3"><button id="selectAllBtn" class="gradient-success text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:scale-105 hover:shadow-lg"> ✅ Pilih Semua </button> <button id="deselectAllBtn" class="gradient-warning text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:scale-105 hover:shadow-lg"> ❌ Batal Pilih Semua </button> <button id="deleteSelectedBtn" class="gradient-danger text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:scale-105 hover:shadow-lg" disabled> <span id="deleteSelectedBtnText">🗑️ Hapus Terpilih (0)</span> <span id="deleteSelectedLoader" class="loading hidden ml-2"></span> </button>
+       </div>
+       <div class="mt-3 text-xs text-white/70">
+        💡 Tip: Gunakan checkbox untuk memilih data yang ingin dihapus, lalu klik "Hapus Terpilih"
+       </div>
+      </div><!-- Data Table -->
+      <div class="overflow-x-auto bg-white/10 rounded-lg backdrop-blur-sm">
+       <table class="min-w-full divide-y divide-white/20">
+        <thead class="bg-white/10">
+         <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider"><input type="checkbox" id="selectAllCheckbox" class="rounded border-white/30 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-0"></th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Nama Siswa</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Pelanggaran</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Poin</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Tanggal</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-white/90 uppercase tracking-wider">Aksi</th>
+         </tr>
+        </thead>
+        <tbody id="deleteTableBody" class="table-gradient divide-y divide-white/20"><!-- Data akan dimuat di sini -->
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div><!-- Statistik Tab -->
+    <div id="statisticsTab" class="tab-content hidden">
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="stat-card-1 overflow-hidden shadow-colorful rounded-lg hover-scale">
+       <div class="p-5">
+        <div class="flex items-center">
+         <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm"><span class="text-white text-xl">📊</span>
+          </div>
+         </div>
+         <div class="ml-5 w-0 flex-1">
+          <dl>
+           <dt class="text-sm font-medium text-white/80 truncate">
+            Total Pelanggaran
+           </dt>
+           <dd id="totalViolations" class="text-2xl font-bold text-white drop-shadow-lg">
+            0
+           </dd>
+          </dl>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="stat-card-2 overflow-hidden shadow-colorful rounded-lg hover-scale">
+       <div class="p-5">
+        <div class="flex items-center">
+         <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm"><span class="text-white text-xl">⚠️</span>
+          </div>
+         </div>
+         <div class="ml-5 w-0 flex-1">
+          <dl>
+           <dt class="text-sm font-medium text-white/80 truncate">
+            Pelanggaran Aktif
+           </dt>
+           <dd id="activeViolations" class="text-2xl font-bold text-white drop-shadow-lg">
+            0
+           </dd>
+          </dl>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="stat-card-3 overflow-hidden shadow-colorful rounded-lg hover-scale">
+       <div class="p-5">
+        <div class="flex items-center">
+         <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm"><span class="text-white text-xl">✅</span>
+          </div>
+         </div>
+         <div class="ml-5 w-0 flex-1">
+          <dl>
+           <dt class="text-sm font-medium text-white/80 truncate">
+            Pelanggaran Selesai
+           </dt>
+           <dd id="completedViolations" class="text-2xl font-bold text-white drop-shadow-lg">
+            0
+           </dd>
+          </dl>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="stat-card-4 overflow-hidden shadow-colorful rounded-lg hover-scale">
+       <div class="p-5">
+        <div class="flex items-center">
+         <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm"><span class="text-white text-xl">🎯</span>
+          </div>
+         </div>
+         <div class="ml-5 w-0 flex-1">
+          <dl>
+           <dt class="text-sm font-medium text-white/80 truncate">
+            Total Poin
+           </dt>
+           <dd id="totalPoints" class="text-2xl font-bold text-white drop-shadow-lg">
+            0
+           </dd>
+          </dl>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="glass-effect shadow-colorful rounded-lg p-6 hover-scale">
+       <h3 class="text-lg font-medium text-white mb-4 flex items-center"><span class="mr-2">📊</span> Pelanggaran Terbanyak</h3>
+       <div id="topViolations" class="space-y-3"><!-- Data akan dimuat di sini -->
+       </div>
+      </div>
+      <div class="glass-effect shadow-colorful rounded-lg p-6 hover-scale">
+       <h3 id="topStudentsTitle" class="text-lg font-medium text-white mb-4 flex items-center"><span class="mr-2">👥</span> Siswa dengan Poin Tertinggi</h3>
+       <div id="topStudents" class="space-y-3"><!-- Data akan dimuat di sini -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div><!-- Rules Modal -->
+  <div id="rulesModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm overflow-y-auto h-full w-full hidden z-50">
+   <div class="relative top-10 mx-auto p-6 w-full max-w-4xl shadow-colorful rounded-xl glass-effect hover-scale mb-10">
+    <div class="flex justify-between items-center mb-6">
+     <h2 class="text-2xl font-bold text-white flex items-center"><span class="mr-3">📋</span> TATA TERTIB SDN 008 PURNAMA</h2><button id="closeRulesBtn" class="text-white/70 hover:text-white text-2xl font-bold"> ✕ </button>
+    </div>
+    <div class="max-h-96 overflow-y-auto pr-4 space-y-6 text-white"><!-- Aturan Umum -->
+     <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm">
+      <h3 class="text-xl font-bold text-white mb-4 border-b border-white/20 pb-2">ATURAN UMUM</h3><!-- Ketertiban -->
+      <div class="mb-6">
+       <h4 class="text-lg font-semibold text-white/90 mb-3 flex items-center"><span class="mr-2">⚡</span>Ketertiban</h4>
+       <ol class="list-decimal list-inside space-y-2 text-sm text-white/80 ml-4">
+        <li>Membudayakan 5S (senyum, salam, sapa, sopan dan santun)</li>
+        <li>Hadir ke sekolah 10 menit sebelum jam masuk pembelajaran dimulai dan pulang sesuai dengan jam pembelajaran selesai</li>
+        <li>Menghadiri upacara bendera serta kegiatan keagamaan lainnya yang diadakan sekolah</li>
+        <li>Menaati jadwal pelajaran dan tidak meninggalkan kelas tanpa izin</li>
+        <li>Menjaga ketertiban selama kegiatan belajar mengajar (KBM)</li>
+        <li>Tidak membuat keributan di dalam maupun di luar kelas</li>
+        <li>Mengerjakan dan mengumpulkan tugas rumah atau pekerjaan sekolah lainnya tepat waktu</li>
+        <li>Siswa yang terlambat wajib lapor kepada guru piket untuk izin masuk ke dalam kelas</li>
+        <li>Jika berhalangan hadir wajib memberitahukan kepada guru kelas</li>
+       </ol>
+      </div><!-- Sopan Santun -->
+      <div class="mb-6">
+       <h4 class="text-lg font-semibold text-white/90 mb-3 flex items-center"><span class="mr-2">🤝</span>Sopan Santun</h4>
+       <ol class="list-decimal list-inside space-y-2 text-sm text-white/80 ml-4">
+        <li>Bersikap sopan santun kepada Guru, Pegawai Sekolah, Tamu dan Teman sekolah</li>
+        <li>Saling menghargai teman dengan tidak melakukan pembullyan fisik maupun verbal terhadap sesama teman</li>
+        <li>Tidak mengejek dan berkata kotor</li>
+        <li>Menjaga kerukunan dengan teman</li>
+        <li>Berkata yang baik terhadap guru dan teman</li>
+        <li>Menjaga nama baik diri sendiri, keluarga dan sekolah dimanapun dan kapanpun</li>
+       </ol>
+      </div><!-- Kerapian dan Kebersihan -->
+      <div class="mb-6">
+       <h4 class="text-lg font-semibold text-white/90 mb-3 flex items-center"><span class="mr-2">✨</span>Kerapian dan Kebersihan</h4>
+       <ol class="list-decimal list-inside space-y-2 text-sm text-white/80 ml-4">
+        <li>Memakai baju seragam dengan rapi beserta atributnya sesuai dengan ketentuan dari sekolah (Baju seragam Sekolah SDN 008 Purnama)</li>
+        <li>Rambut siswa putra tidak boleh panjang melebihi 2cm, jika dipangkas dengan ketentuan 1-2-1 cm</li>
+        <li>Menggunakan jilbab sesuai dengan ketentuan baju seragam sekolah</li>
+        <li>Rambut tidak diwarnai dengan pewarna rambut</li>
+        <li>Membersihkan dan menjaga kebersihan kelas dan sekolah sesuai dengan tata tertib kebersihan lingkungan dan kesehatan SDN 008 Purnama</li>
+        <li>Menjaga kebersihan tubuh dengan mandi, menggosok gigi dan memotong kuku</li>
+        <li>Membawa tempat makanan dan tempat minum untuk jajan di kantin</li>
+       </ol>
+      </div><!-- Larangan -->
+      <div class="mb-6">
+       <h4 class="text-lg font-semibold text-white/90 mb-3 flex items-center"><span class="mr-2">🚫</span>Larangan</h4>
+       <ol class="list-decimal list-inside space-y-2 text-sm text-white/80 ml-4">
+        <li>Merusak dan mencoret fasilitas sekolah seperti meja, kursi, dinding sekolah dan lainnya</li>
+        <li>Membawa barang-barang yang tidak sesuai dengan aturan, seperti telepon genggam (HP), rokok, narkoba, senjata tajam, petasan dan mainan</li>
+        <li>Makan dan minum di dalam kelas saat pembelajaran berlangsung</li>
+        <li>Membeli makanan di luar lingkungan sekolah</li>
+        <li>Membawa barang-barang atau menyebarkan hal yang berbau pornografi</li>
+        <li>Menggunakan aksesoris berlebihan bagi siswa putra dan putri</li>
+        <li>Menggunakan sandal atau membuka sepatu di sekolah tanpa izin guru</li>
+       </ol>
+      </div>
+     </div><!-- Aturan Khusus -->
+     <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm">
+      <h3 class="text-xl font-bold text-white mb-4 border-b border-white/20 pb-2">ATURAN KHUSUS</h3><!-- Jam Istirahat -->
+      <div class="mb-6">
+       <h4 class="text-lg font-semibold text-white/90 mb-3 flex items-center"><span class="mr-2">⏰</span>Jam Istirahat</h4>
+       <ol class="list-decimal list-inside space-y-2 text-sm text-white/80 ml-4">
+        <li>Makan dan minum dengan tertib di teras kelas masing-masing</li>
+        <li>Membaca doa sebelum makan</li>
+       </ol>
+      </div><!-- Olahraga -->
+      <div class="mb-6">
+       <h4 class="text-lg font-semibold text-white/90 mb-3 flex items-center"><span class="mr-2">🏃</span>Olahraga</h4>
+       <ol class="list-decimal list-inside space-y-2 text-sm text-white/80 ml-4">
+        <li>Berolahraga hanya pada saat jam pelajaran berlangsung atau sesuai dengan arahan guru</li>
+        <li>Mengembalikan semua peralatan olahraga ke tempatnya setelah digunakan</li>
+       </ol>
+      </div>
+     </div><!-- Ketentuan Peraturan -->
+     <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm">
+      <h3 class="text-xl font-bold text-white mb-4 border-b border-white/20 pb-2">KETENTUAN PERATURAN JIKA DILANGGAR</h3>
+      <ol class="list-decimal list-inside space-y-2 text-sm text-white/80 ml-4">
+       <li>Pemanggilan siswa</li>
+       <li>Pemanggilan Orang Tua</li>
+       <li>Skorsing</li>
+       <li>Tindak lanjut keputusan dari sekolah</li>
+      </ol>
+     </div><!-- Pemakaian Seragam -->
+     <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm">
+      <h3 class="text-xl font-bold text-white mb-4 border-b border-white/20 pb-2">PEMAKAIAN BAJU SERAGAM SEKOLAH</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+       <div class="space-y-3">
+        <div class="bg-white/5 p-3 rounded-lg">
+         <h5 class="font-semibold text-white/90 mb-2">👟 Sepatu &amp; Kaos Kaki</h5>
+         <p class="text-sm text-white/80">Sepatu Hitam Polos + Kaos Kaki Putih</p>
+        </div>
+        <div class="bg-white/5 p-3 rounded-lg">
+         <h5 class="font-semibold text-white/90 mb-2">🔴 Seragam Merah Putih</h5>
+         <p class="text-sm text-white/80">Jilbab Putih + Dasi + Topi + Tali Pinggang (Hari Senin Lengkap)</p>
+        </div>
+        <div class="bg-white/5 p-3 rounded-lg">
+         <h5 class="font-semibold text-white/90 mb-2">🎨 Seragam Batik</h5>
+         <p class="text-sm text-white/80">Jilbab Hitam</p>
+        </div>
+       </div>
+       <div class="space-y-3">
+        <div class="bg-white/5 p-3 rounded-lg">
+         <h5 class="font-semibold text-white/90 mb-2">🟤 Seragam Pramuka</h5>
+         <p class="text-sm text-white/80">Jilbab Coklat Tua</p>
+        </div>
+        <div class="bg-white/5 p-3 rounded-lg">
+         <h5 class="font-semibold text-white/90 mb-2">🕌 Seragam Melayu</h5>
+         <p class="text-sm text-white/80">Jilbab Putih + Peci (Putra Muslim)</p>
+        </div>
+        <div class="bg-white/5 p-3 rounded-lg">
+         <h5 class="font-semibold text-white/90 mb-2">🏃 Seragam Olahraga</h5>
+         <p class="text-sm text-white/80">Jilbab Putih</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="mt-6 text-center"><button id="closeRulesBtn2" class="btn-gradient px-6 py-3 rounded-lg text-white font-medium"> ✅ Tutup </button>
+    </div>
+   </div>
+  </div><!-- Edit Modal -->
+  <div id="editModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm overflow-y-auto h-full w-full hidden">
+   <div class="relative top-20 mx-auto p-5 w-96 shadow-colorful rounded-xl glass-effect hover-scale">
+    <div class="mt-3">
+     <h3 class="text-lg font-medium text-white mb-4 flex items-center"><span class="mr-2">✏️</span> Edit Pelanggaran</h3>
+     <form id="editViolationForm" class="space-y-4"><input type="hidden" id="editViolationId">
+      <div><label for="editStudentName" class="block text-sm font-medium text-white/90">Nama Siswa</label> <select id="editStudentName" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Pilih Siswa</option> </select>
+      </div>
+      <div><label for="editViolationType" class="block text-sm font-medium text-white/90">Jenis Pelanggaran</label> <select id="editViolationType" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="" class="text-gray-800">Pilih Pelanggaran</option> <option value="Terlambat" data-poin="5" class="text-gray-800">Terlambat (5 poin)</option> <option value="Tidak mengerjakan PR" data-poin="10" class="text-gray-800">Tidak mengerjakan PR (10 poin)</option> <option value="Tidak membawa buku" data-poin="5" class="text-gray-800">Tidak membawa buku (5 poin)</option> <option value="Ribut di kelas" data-poin="15" class="text-gray-800">Ribut di kelas (15 poin)</option> <option value="Tidak memakai seragam lengkap" data-poin="10" class="text-gray-800">Tidak memakai seragam lengkap (10 poin)</option> <option value="Berkelahi" data-poin="25" class="text-gray-800">Berkelahi (25 poin)</option> <option value="Membolos" data-poin="20" class="text-gray-800">Membolos (20 poin)</option> <option value="Tidak sopan kepada guru" data-poin="20" class="text-gray-800">Tidak sopan kepada guru (20 poin)</option> </select>
+      </div>
+      <div><label for="editViolationPoints" class="block text-sm font-medium text-white/90">Poin Pelanggaran</label> <input type="number" id="editViolationPoints" readonly class="mt-1 block w-full px-3 py-2 bg-white/10 border border-white/30 rounded-md shadow-sm text-white backdrop-blur-sm">
+      </div>
+      <div><label for="editViolationDate" class="block text-sm font-medium text-white/90">Tanggal Pelanggaran</label> <input type="date" id="editViolationDate" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm">
+      </div>
+      <div><label for="editViolationDescription" class="block text-sm font-medium text-white/90">Keterangan</label> <textarea id="editViolationDescription" rows="3" class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white placeholder-white/60 backdrop-blur-sm"></textarea>
+      </div>
+      <div><label for="editViolationStatus" class="block text-sm font-medium text-white/90">Status</label> <select id="editViolationStatus" required class="mt-1 block w-full px-3 py-2 bg-white/20 border border-white/30 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/50 text-white backdrop-blur-sm"> <option value="aktif" class="text-gray-800">Aktif</option> <option value="selesai" class="text-gray-800">Selesai</option> </select>
+      </div>
+      <div class="flex justify-end space-x-3 pt-4"><button type="button" id="cancelEditBtn" class="gradient-purple text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:scale-105"> ❌ Batal </button> <button type="submit" id="updateViolationBtn" class="btn-gradient px-4 py-2 rounded-md text-sm font-medium text-white"> <span id="updateViolationBtnText">✅ Update</span> <span id="updateViolationLoader" class="loading hidden ml-2"></span> </button>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Data siswa
+        const students = [
+            "AFIF AWAL SAID", "AIDA D'MY TREE RAMADANI", "AINI INDAH PUTRI", "ANANDA DZAKIRA",
+            "ARYA REVAL DYANSYAH", "ASHYFA MEYLANI", "AYUNA ADELIA LAILANI", "AMANDA ADRILIA",
+            "AZKA IRVI ANANDA", "CHANDRA JUNDY PRATAMA", "DEBBY QEISYA ATHIYA AFANDHA",
+            "FAJRUL IKHSAN", "HABIB AKBAR SAPUTRA", "IRSYAD AL BAIHAQI", "KHAIRUNISA AZZAHRA",
+            "MEI KHUSNUL KHATIMAH", "MUHAMMAD ABYAN ANNAFIS", "MUHAMMAD ADITYA",
+            "NISYA AMIRAH ZAHRA", "NUR FATHIYATURAHMA", "NUR KHUSNIA MU'MINA",
+            "NUR SAKHIRA ABDIS", "PERMADI", "RASYID AKMAL AZKA", "RIFAYA ANANDA", "YUDHA ALVARO"
+        ];
+
+        // Global variables
+        let currentData = [];
+        let isLoggedIn = false;
+        let currentRecordCount = 0;
+        let userRole = null; // 'admin' or 'parent'
+        let parentStudentName = null;
+        let selectedViolations = new Set(); // For bulk delete functionality
+
+        // Default config
+        const defaultConfig = {
+            school_name: "SDN 008 Purnama",
+            admin_name: "Admin",
+            academic_year: "2024/2025"
+        };
+
+        // Local storage fallback for GitHub deployment
+        const localStorageKey = 'sdn008_violations_data';
+        
+        // Load data from localStorage
+        function loadLocalData() {
+            try {
+                const stored = localStorage.getItem(localStorageKey);
+                return stored ? JSON.parse(stored) : [];
+            } catch (error) {
+                console.error('Error loading local data:', error);
+                return [];
+            }
+        }
+        
+        // Save data to localStorage
+        function saveLocalData(data) {
+            try {
+                localStorage.setItem(localStorageKey, JSON.stringify(data));
+            } catch (error) {
+                console.error('Error saving local data:', error);
+            }
+        }
+
+        // Data handler for SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                currentData = data;
+                currentRecordCount = data.length;
+                // Also save to localStorage as backup
+                saveLocalData(data);
+                if (isLoggedIn) {
+                    renderViolationsTable();
+                    renderDeleteViolationsTable();
+                    updateStatistics();
+                }
+            }
+        };
+
+        // Initialize Element SDK
+        async function initElementSdk() {
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        document.getElementById('schoolTitle').textContent = config.school_name || defaultConfig.school_name;
+                        document.getElementById('mainTitle').textContent = config.school_name || defaultConfig.school_name;
+                        document.getElementById('adminName').textContent = config.admin_name || defaultConfig.admin_name;
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["school_name", config.school_name || defaultConfig.school_name],
+                        ["admin_name", config.admin_name || defaultConfig.admin_name],
+                        ["academic_year", config.academic_year || defaultConfig.academic_year]
+                    ])
+                });
+            }
+        }
+
+        // SDK initialization status
+        let sdkInitialized = false;
+
+        // Initialize Data SDK with localStorage fallback
+        async function initDataSdk() {
+            try {
+                if (window.dataSdk) {
+                    console.log('Initializing Data SDK...');
+                    const result = await window.dataSdk.init(dataHandler);
+                    if (result.isOk) {
+                        console.log('Data SDK initialized successfully');
+                        sdkInitialized = true;
+                    } else {
+                        console.error("Failed to initialize data SDK:", result.error);
+                        sdkInitialized = false;
+                        // Fallback to localStorage
+                        console.log('Falling back to localStorage...');
+                        currentData = loadLocalData();
+                        currentRecordCount = currentData.length;
+                        showToast('Menggunakan penyimpanan lokal browser', 'info');
+                    }
+                } else {
+                    console.log('Data SDK not available, using localStorage');
+                    sdkInitialized = false;
+                    // Load from localStorage
+                    currentData = loadLocalData();
+                    currentRecordCount = currentData.length;
+                    showToast('Menggunakan penyimpanan lokal browser', 'info');
+                }
+            } catch (error) {
+                console.error('Error initializing Data SDK:', error);
+                sdkInitialized = false;
+                // Fallback to localStorage
+                currentData = loadLocalData();
+                currentRecordCount = currentData.length;
+                showToast('Menggunakan penyimpanan lokal browser', 'info');
+            }
+        }
+
+        // Login functionality
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const userType = document.getElementById('userType').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+            const loginLoader = document.getElementById('loginLoader');
+
+            if (!userType) {
+                showToast('❌ Silakan pilih jenis pengguna!', 'error');
+                return;
+            }
+
+            // Show loading
+            loginBtn.disabled = true;
+            loginBtnText.textContent = 'Memverifikasi...';
+            loginLoader.classList.remove('hidden');
+
+            // Simulate login verification
+            setTimeout(() => {
+                let success = false;
+                let message = '';
+
+                if (userType === 'admin') {
+                    const username = document.getElementById('username').value.trim();
+                    const password = document.getElementById('password').value.trim();
+                    
+                    if (!username || !password) {
+                        message = 'Username dan password harus diisi!';
+                    } else if (username === 'admin' && password === 'admin123') {
+                        userRole = 'admin';
+                        success = true;
+                        message = 'Login admin berhasil!';
+                    } else {
+                        message = 'Username atau password salah!';
+                    }
+                } else if (userType === 'parent') {
+                    const selectedStudent = document.getElementById('studentSelect').value;
+                    
+                    if (!selectedStudent) {
+                        message = 'Silakan pilih nama anak!';
+                    } else {
+                        userRole = 'parent';
+                        parentStudentName = selectedStudent;
+                        success = true;
+                        message = 'Login orang tua berhasil!';
+                    }
+                }
+
+                // Reset button state first
+                loginBtn.disabled = false;
+                loginBtnText.textContent = 'Masuk';
+                loginLoader.classList.add('hidden');
+
+                // Handle result
+                if (success) {
+                    isLoggedIn = true;
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainApp').classList.remove('hidden');
+                    initializeApp();
+                    showToast('✅ ' + message, 'success');
+                } else {
+                    showToast('❌ ' + message, 'error');
+                }
+            }, 500);
+        }
+
+        // Initialize app after login
+        function initializeApp() {
+            populateStudentSelects();
+            setDefaultDate();
+            
+            // Load data if using localStorage fallback
+            if (!window.dataSdk) {
+                currentData = loadLocalData();
+                currentRecordCount = currentData.length;
+            }
+            
+            // Setup UI based on user role
+            if (userRole === 'admin') {
+                document.getElementById('adminTabs').classList.remove('hidden');
+                document.getElementById('parentTabs').classList.add('hidden');
+                document.getElementById('adminName').classList.remove('hidden');
+                document.getElementById('parentInfo').classList.add('hidden');
+            } else if (userRole === 'parent') {
+                document.getElementById('adminTabs').classList.add('hidden');
+                document.getElementById('parentTabs').classList.remove('hidden');
+                document.getElementById('adminName').classList.add('hidden');
+                document.getElementById('parentInfo').classList.remove('hidden');
+                document.getElementById('parentChildName').textContent = parentStudentName;
+                
+                // Hide add violation tab for parents
+                document.getElementById('addTab').style.display = 'none';
+            }
+            
+            renderViolationsTable();
+            renderDeleteViolationsTable();
+            updateStatistics();
+            updateUIForRole();
+        }
+
+        // Update UI based on user role
+        function updateUIForRole() {
+            if (userRole === 'parent') {
+                // Update table header for parents
+                document.getElementById('tableHeaderAction').textContent = 'Keterangan';
+                
+                // Update statistics title for parents
+                document.getElementById('topStudentsTitle').textContent = 'Riwayat Pelanggaran Terbaru';
+                
+                // Hide search input for parents (they only see their child's data)
+                document.getElementById('searchInput').style.display = 'none';
+                document.getElementById('searchInput').previousElementSibling.style.display = 'none';
+            } else {
+                // Reset for admin
+                document.getElementById('tableHeaderAction').textContent = 'Aksi';
+                document.getElementById('topStudentsTitle').textContent = 'Siswa dengan Poin Tertinggi';
+                document.getElementById('searchInput').style.display = 'block';
+            }
+        }
+
+        // Populate student select options
+        function populateStudentSelects() {
+            const selects = ['studentName', 'editStudentName'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                select.innerHTML = '<option value="">Pilih Siswa</option>';
+                students.forEach(student => {
+                    const option = document.createElement('option');
+                    option.value = student;
+                    option.textContent = student;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Set default date to today
+        function setDefaultDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('violationDate').value = today;
+        }
+
+        // Handle violation type change
+        function handleViolationTypeChange(selectElement, pointsElement) {
+            const selectedOption = selectElement.options[selectElement.selectedIndex];
+            const points = selectedOption.getAttribute('data-poin') || '';
+            pointsElement.value = points;
+        }
+
+        // localStorage operations
+        function addToLocalStorage(violationData) {
+            const data = loadLocalData();
+            data.push({ ...violationData, __backendId: violationData.id });
+            saveLocalData(data);
+            currentData = data;
+            currentRecordCount = data.length;
+            renderViolationsTable();
+            updateStatistics();
+        }
+        
+        function updateInLocalStorage(updatedViolation) {
+            const data = loadLocalData();
+            const index = data.findIndex(v => v.__backendId === updatedViolation.__backendId);
+            if (index !== -1) {
+                data[index] = updatedViolation;
+                saveLocalData(data);
+                currentData = data;
+                renderViolationsTable();
+                updateStatistics();
+            }
+        }
+        
+        function deleteFromLocalStorage(backendId) {
+            const data = loadLocalData();
+            const filteredData = data.filter(v => v.__backendId !== backendId);
+            saveLocalData(filteredData);
+            currentData = filteredData;
+            currentRecordCount = filteredData.length;
+            renderViolationsTable();
+            updateStatistics();
+        }
+
+        // Add violation
+        async function addViolation(event) {
+            event.preventDefault();
+
+            // Check data limit first
+            if (currentRecordCount >= 999) {
+                showToast('Batas maksimum 999 data pelanggaran telah tercapai. Silakan hapus beberapa data terlebih dahulu.', 'error');
+                return;
+            }
+
+            // Get form elements
+            const studentNameEl = document.getElementById('studentName');
+            const violationTypeEl = document.getElementById('violationType');
+            const violationPointsEl = document.getElementById('violationPoints');
+            const violationDateEl = document.getElementById('violationDate');
+            const violationDescEl = document.getElementById('violationDescription');
+
+            // Validate required fields with detailed messages
+            const studentName = studentNameEl.value.trim();
+            const violationType = violationTypeEl.value.trim();
+            const violationPoints = violationPointsEl.value.trim();
+            const violationDate = violationDateEl.value.trim();
+
+            if (!studentName) {
+                showToast('Silakan pilih nama siswa!', 'error');
+                studentNameEl.focus();
+                return;
+            }
+
+            if (!violationType) {
+                showToast('Silakan pilih jenis pelanggaran!', 'error');
+                violationTypeEl.focus();
+                return;
+            }
+
+            if (!violationPoints || isNaN(parseInt(violationPoints)) || parseInt(violationPoints) <= 0) {
+                showToast('Poin pelanggaran tidak valid!', 'error');
+                violationTypeEl.focus();
+                return;
+            }
+
+            if (!violationDate) {
+                showToast('Silakan pilih tanggal pelanggaran!', 'error');
+                violationDateEl.focus();
+                return;
+            }
+
+            // Validate date is not in the future
+            const selectedDate = new Date(violationDate);
+            const today = new Date();
+            today.setHours(23, 59, 59, 999); // Set to end of today
+            
+            if (selectedDate > today) {
+                showToast('Tanggal pelanggaran tidak boleh di masa depan!', 'error');
+                violationDateEl.focus();
+                return;
+            }
+
+            const form = event.target;
+            const addBtn = document.getElementById('addViolationBtn');
+            const addBtnText = document.getElementById('addViolationBtnText');
+            const addLoader = document.getElementById('addViolationLoader');
+
+            // Show loading state
+            addBtn.disabled = true;
+            addBtnText.textContent = 'Menyimpan...';
+            addLoader.classList.remove('hidden');
+
+            try {
+                const violationData = {
+                    id: Date.now().toString(),
+                    nama_siswa: studentName,
+                    jenis_pelanggaran: violationType,
+                    poin: parseInt(violationPoints),
+                    tanggal: violationDate,
+                    keterangan: violationDescEl.value.trim() || '',
+                    status: 'aktif'
+                };
+
+                console.log('Saving violation data:', violationData);
+
+                // Check if SDK is properly initialized
+                if (window.dataSdk && sdkInitialized) {
+                    const result = await window.dataSdk.create(violationData);
+                    if (result.isOk) {
+                        showToast('✅ Pelanggaran berhasil ditambahkan!', 'success');
+                        form.reset();
+                        setDefaultDate();
+                        violationPointsEl.value = '';
+                        switchTab('violations');
+                    } else {
+                        console.error('Failed to save violation:', result.error);
+                        const errorMessage = result.error?.message || 'Kesalahan tidak diketahui';
+                        showToast('❌ Gagal menambahkan pelanggaran: ' + errorMessage, 'error');
+                        
+                        // Fallback to localStorage if SDK fails
+                        console.log('Falling back to localStorage due to SDK error...');
+                        addToLocalStorage(violationData);
+                        showToast('✅ Data disimpan menggunakan penyimpanan lokal', 'success');
+                        form.reset();
+                        setDefaultDate();
+                        violationPointsEl.value = '';
+                        switchTab('violations');
+                    }
+                } else {
+                    // Use localStorage fallback
+                    console.log('Using localStorage fallback...');
+                    addToLocalStorage(violationData);
+                    showToast('✅ Pelanggaran berhasil ditambahkan!', 'success');
+                    form.reset();
+                    setDefaultDate();
+                    violationPointsEl.value = '';
+                    switchTab('violations');
+                }
+            } catch (error) {
+                console.error('Error saving violation:', error);
+                
+                // Final fallback to localStorage
+                try {
+                    const violationData = {
+                        id: Date.now().toString(),
+                        nama_siswa: studentName,
+                        jenis_pelanggaran: violationType,
+                        poin: parseInt(violationPoints),
+                        tanggal: violationDate,
+                        keterangan: violationDescEl.value.trim() || '',
+                        status: 'aktif'
+                    };
+                    
+                    addToLocalStorage(violationData);
+                    showToast('✅ Data disimpan menggunakan penyimpanan lokal', 'success');
+                    form.reset();
+                    setDefaultDate();
+                    violationPointsEl.value = '';
+                    switchTab('violations');
+                } catch (fallbackError) {
+                    console.error('Fallback error:', fallbackError);
+                    showToast('❌ Terjadi kesalahan saat menyimpan data. Silakan coba lagi.', 'error');
+                }
+            } finally {
+                // Always reset button state
+                addBtn.disabled = false;
+                addBtnText.textContent = '💾 Simpan Pelanggaran';
+                addLoader.classList.add('hidden');
+            }
+        }
+
+        // Render violations table
+        function renderViolationsTable() {
+            const tbody = document.getElementById('violationsTableBody');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+
+            let filteredData = currentData.filter(violation => {
+                const matchesSearch = violation.nama_siswa.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || violation.status === statusFilter;
+                
+                // For parents, only show their child's violations
+                if (userRole === 'parent') {
+                    return matchesSearch && matchesStatus && violation.nama_siswa === parentStudentName;
+                }
+                
+                return matchesSearch && matchesStatus;
+            });
+
+            // Sort by date (newest first)
+            filteredData.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+            tbody.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                const emptyMessage = userRole === 'parent' ? 
+                    (currentData.some(v => v.nama_siswa === parentStudentName) ? 'Tidak ada data yang sesuai dengan filter' : 'Belum ada data pelanggaran untuk anak Anda') :
+                    (currentData.length === 0 ? 'Belum ada data pelanggaran' : 'Tidak ada data yang sesuai dengan filter');
+                
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-4 text-center text-gray-500">
+                            ${emptyMessage}
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filteredData.forEach(violation => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                
+                // Show actions only for admin
+                const actionsColumn = userRole === 'admin' ? `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editViolation('${violation.__backendId}')" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
+                        <button onclick="deleteViolation('${violation.__backendId}')" class="text-red-600 hover:text-red-900">Hapus</button>
+                    </td>
+                ` : `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${violation.keterangan || '-'}
+                    </td>
+                `;
+
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${violation.nama_siswa}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${violation.jenis_pelanggaran}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${violation.poin >= 20 ? 'bg-red-100 text-red-800' : violation.poin >= 10 ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
+                            ${violation.poin} poin
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatDate(violation.tanggal)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${violation.status === 'aktif' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}">
+                            ${violation.status === 'aktif' ? 'Aktif' : 'Selesai'}
+                        </span>
+                    </td>
+                    ${actionsColumn}
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Edit violation
+        function editViolation(backendId) {
+            const violation = currentData.find(v => v.__backendId === backendId);
+            if (!violation) return;
+
+            document.getElementById('editViolationId').value = backendId;
+            document.getElementById('editStudentName').value = violation.nama_siswa;
+            document.getElementById('editViolationType').value = violation.jenis_pelanggaran;
+            document.getElementById('editViolationPoints').value = violation.poin;
+            document.getElementById('editViolationDate').value = violation.tanggal;
+            document.getElementById('editViolationDescription').value = violation.keterangan;
+            document.getElementById('editViolationStatus').value = violation.status;
+
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        // Update violation
+        async function updateViolation(event) {
+            event.preventDefault();
+
+            const backendId = document.getElementById('editViolationId').value;
+            const violation = currentData.find(v => v.__backendId === backendId);
+            if (!violation) return;
+
+            const updateBtn = document.getElementById('updateViolationBtn');
+            const updateBtnText = document.getElementById('updateViolationBtnText');
+            const updateLoader = document.getElementById('updateViolationLoader');
+
+            // Show loading
+            updateBtn.disabled = true;
+            updateBtnText.textContent = 'Mengupdate...';
+            updateLoader.classList.remove('hidden');
+
+            const updatedViolation = {
+                ...violation,
+                nama_siswa: document.getElementById('editStudentName').value,
+                jenis_pelanggaran: document.getElementById('editViolationType').value,
+                poin: parseInt(document.getElementById('editViolationPoints').value),
+                tanggal: document.getElementById('editViolationDate').value,
+                keterangan: document.getElementById('editViolationDescription').value,
+                status: document.getElementById('editViolationStatus').value
+            };
+
+            if (window.dataSdk && sdkInitialized) {
+                const result = await window.dataSdk.update(updatedViolation);
+                if (result.isOk) {
+                    showToast('Pelanggaran berhasil diupdate!', 'success');
+                    document.getElementById('editModal').classList.add('hidden');
+                } else {
+                    showToast('Gagal mengupdate pelanggaran. Silakan coba lagi.', 'error');
+                    // Fallback to localStorage
+                    updateInLocalStorage(updatedViolation);
+                    showToast('Data diupdate menggunakan penyimpanan lokal', 'success');
+                    document.getElementById('editModal').classList.add('hidden');
+                }
+            } else {
+                // Use localStorage fallback
+                updateInLocalStorage(updatedViolation);
+                showToast('Pelanggaran berhasil diupdate!', 'success');
+                document.getElementById('editModal').classList.add('hidden');
+            }
+
+            // Reset button
+            updateBtn.disabled = false;
+            updateBtnText.textContent = 'Update';
+            updateLoader.classList.add('hidden');
+        }
+
+        // Delete violation
+        async function deleteViolation(backendId) {
+            const violation = currentData.find(v => v.__backendId === backendId);
+            if (!violation) return;
+
+            // Create inline confirmation
+            const row = event.target.closest('tr');
+            const actionCell = row.querySelector('td:last-child');
+            const originalContent = actionCell.innerHTML;
+
+            actionCell.innerHTML = `
+                <button onclick="confirmDelete('${backendId}')" class="text-red-600 hover:text-red-900 mr-2">Konfirmasi Hapus</button>
+                <button onclick="cancelDelete(this)" class="text-gray-600 hover:text-gray-900">Batal</button>
+            `;
+            actionCell.dataset.originalContent = originalContent;
+        }
+
+        // Confirm delete
+        async function confirmDelete(backendId) {
+            const violation = currentData.find(v => v.__backendId === backendId);
+            if (!violation) return;
+
+            if (window.dataSdk && sdkInitialized) {
+                const result = await window.dataSdk.delete(violation);
+                if (result.isOk) {
+                    showToast('Pelanggaran berhasil dihapus!', 'success');
+                } else {
+                    showToast('Gagal menghapus pelanggaran. Silakan coba lagi.', 'error');
+                    // Fallback to localStorage
+                    deleteFromLocalStorage(backendId);
+                    showToast('Data dihapus menggunakan penyimpanan lokal', 'success');
+                }
+            } else {
+                // Use localStorage fallback
+                deleteFromLocalStorage(backendId);
+                showToast('Pelanggaran berhasil dihapus!', 'success');
+            }
+        }
+
+        // Cancel delete
+        function cancelDelete(button) {
+            const actionCell = button.closest('td');
+            actionCell.innerHTML = actionCell.dataset.originalContent;
+        }
+
+        // Check for sanctions based on points
+        function checkSanctions(studentName, totalPoints) {
+            const sanctions = [
+                { points: 25, message: "⚠️ PERINGATAN: Siswa telah mencapai 25 poin - Pemanggilan siswa diperlukan", level: "warning" },
+                { points: 50, message: "🚨 PENTING: Siswa telah mencapai 50 poin - Pemanggilan Orang Tua diperlukan", level: "important" },
+                { points: 75, message: "❌ SERIUS: Siswa telah mencapai 75 poin - Skorsing akan diberlakukan", level: "serious" },
+                { points: 100, message: "🔴 KRITIS: Siswa telah mencapai 100 poin - Tindak lanjut keputusan sekolah", level: "critical" }
+            ];
+
+            const applicableSanctions = sanctions.filter(s => totalPoints >= s.points);
+            
+            if (applicableSanctions.length > 0) {
+                const highestSanction = applicableSanctions[applicableSanctions.length - 1];
+                
+                // Show notification for parents
+                if (userRole === 'parent' && studentName === parentStudentName) {
+                    showSanctionNotification(studentName, highestSanction, totalPoints);
+                }
+                
+                return highestSanction;
+            }
+            
+            return null;
+        }
+
+        // Show sanction notification
+        function showSanctionNotification(studentName, sanction, totalPoints) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 left-4 right-4 mx-auto max-w-md p-4 rounded-lg shadow-lg z-50 fade-in ${
+                sanction.level === 'warning' ? 'bg-yellow-500' :
+                sanction.level === 'important' ? 'bg-orange-500' :
+                sanction.level === 'serious' ? 'bg-red-500' :
+                'bg-red-700'
+            } text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                            <span class="text-lg">${sanction.level === 'critical' ? '🔴' : sanction.level === 'serious' ? '❌' : sanction.level === 'important' ? '🚨' : '⚠️'}</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm mb-1">NOTIFIKASI SANKSI - ${studentName}</h4>
+                        <p class="text-sm mb-2">${sanction.message}</p>
+                        <p class="text-xs opacity-90">Total Poin Saat Ini: ${totalPoints}</p>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="mt-2 text-xs bg-white/20 px-2 py-1 rounded hover:bg-white/30 transition-colors">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 10 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 10000);
+        }
+
+        // Render delete violations table
+        function renderDeleteViolationsTable() {
+            const tbody = document.getElementById('deleteTableBody');
+            const searchTerm = document.getElementById('deleteSearchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('deleteFilterStatus').value;
+            const violationFilter = document.getElementById('deleteFilterViolation').value;
+
+            let filteredData = currentData.filter(violation => {
+                const matchesSearch = violation.nama_siswa.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || violation.status === statusFilter;
+                const matchesViolation = !violationFilter || violation.jenis_pelanggaran === violationFilter;
+                
+                return matchesSearch && matchesStatus && matchesViolation;
+            });
+
+            // Sort by date (newest first)
+            filteredData.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+            // Update result count
+            document.getElementById('deleteResultCount').textContent = filteredData.length;
+
+            tbody.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="px-6 py-8 text-center text-white/70">
+                            <div class="flex flex-col items-center space-y-3">
+                                <span class="text-4xl">📭</span>
+                                <span class="text-lg font-medium">Tidak ada data pelanggaran</span>
+                                <span class="text-sm">Coba ubah filter pencarian Anda</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filteredData.forEach(violation => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-white/5 transition-colors';
+                
+                const isSelected = selectedViolations.has(violation.__backendId);
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" 
+                               class="violation-checkbox rounded border-white/30 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-0" 
+                               data-id="${violation.__backendId}" 
+                               ${isSelected ? 'checked' : ''}>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${violation.nama_siswa}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${violation.jenis_pelanggaran}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${violation.poin >= 20 ? 'bg-red-100 text-red-800' : violation.poin >= 10 ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
+                            ${violation.poin} poin
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatDate(violation.tanggal)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${violation.status === 'aktif' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}">
+                            ${violation.status === 'aktif' ? 'Aktif' : 'Selesai'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="deleteSingleViolation('${violation.__backendId}')" 
+                                class="gradient-danger text-white px-3 py-1 rounded text-xs font-medium transition-all hover:scale-105 hover:shadow-lg">
+                            🗑️ Hapus
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Update checkbox event listeners
+            updateCheckboxListeners();
+        }
+
+        // Update checkbox event listeners
+        function updateCheckboxListeners() {
+            // Individual checkboxes
+            document.querySelectorAll('.violation-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const violationId = this.dataset.id;
+                    if (this.checked) {
+                        selectedViolations.add(violationId);
+                    } else {
+                        selectedViolations.delete(violationId);
+                    }
+                    updateBulkActionButtons();
+                    updateSelectAllCheckbox();
+                });
+            });
+
+            // Select all checkbox
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            selectAllCheckbox.addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('.violation-checkbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                    const violationId = checkbox.dataset.id;
+                    if (this.checked) {
+                        selectedViolations.add(violationId);
+                    } else {
+                        selectedViolations.delete(violationId);
+                    }
+                });
+                updateBulkActionButtons();
+            });
+        }
+
+        // Update select all checkbox state
+        function updateSelectAllCheckbox() {
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            const checkboxes = document.querySelectorAll('.violation-checkbox');
+            const checkedCheckboxes = document.querySelectorAll('.violation-checkbox:checked');
+            
+            if (checkboxes.length === 0) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = false;
+            } else if (checkedCheckboxes.length === checkboxes.length) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = true;
+            } else if (checkedCheckboxes.length > 0) {
+                selectAllCheckbox.indeterminate = true;
+                selectAllCheckbox.checked = false;
+            } else {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = false;
+            }
+        }
+
+        // Update bulk action buttons
+        function updateBulkActionButtons() {
+            const selectedCount = selectedViolations.size;
+            const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+            const deleteSelectedBtnText = document.getElementById('deleteSelectedBtnText');
+            
+            deleteSelectedBtnText.textContent = `🗑️ Hapus Terpilih (${selectedCount})`;
+            deleteSelectedBtn.disabled = selectedCount === 0;
+            
+            if (selectedCount === 0) {
+                deleteSelectedBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                deleteSelectedBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Select all violations
+        function selectAllViolations() {
+            const checkboxes = document.querySelectorAll('.violation-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = true;
+                selectedViolations.add(checkbox.dataset.id);
+            });
+            updateBulkActionButtons();
+            updateSelectAllCheckbox();
+        }
+
+        // Deselect all violations
+        function deselectAllViolations() {
+            const checkboxes = document.querySelectorAll('.violation-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            selectedViolations.clear();
+            updateBulkActionButtons();
+            updateSelectAllCheckbox();
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            document.getElementById('deleteSearchInput').value = '';
+            document.getElementById('deleteFilterStatus').value = '';
+            document.getElementById('deleteFilterViolation').value = '';
+            selectedViolations.clear();
+            renderDeleteViolationsTable();
+            updateBulkActionButtons();
+        }
+
+        // Delete single violation from delete tab
+        async function deleteSingleViolation(backendId) {
+            const violation = currentData.find(v => v.__backendId === backendId);
+            if (!violation) return;
+
+            // Create inline confirmation
+            const row = event.target.closest('tr');
+            const actionCell = row.querySelector('td:last-child');
+            const originalContent = actionCell.innerHTML;
+
+            actionCell.innerHTML = `
+                <div class="flex space-x-2">
+                    <button onclick="confirmSingleDelete('${backendId}')" class="gradient-danger text-white px-2 py-1 rounded text-xs font-medium transition-all hover:scale-105">
+                        ✅ Konfirmasi
+                    </button>
+                    <button onclick="cancelSingleDelete(this)" class="gradient-purple text-white px-2 py-1 rounded text-xs font-medium transition-all hover:scale-105">
+                        ❌ Batal
+                    </button>
+                </div>
+            `;
+            actionCell.dataset.originalContent = originalContent;
+        }
+
+        // Confirm single delete
+        async function confirmSingleDelete(backendId) {
+            const violation = currentData.find(v => v.__backendId === backendId);
+            if (!violation) return;
+
+            try {
+                if (window.dataSdk && sdkInitialized) {
+                    const result = await window.dataSdk.delete(violation);
+                    if (result.isOk) {
+                        showToast('✅ Pelanggaran berhasil dihapus!', 'success');
+                        selectedViolations.delete(backendId);
+                        updateBulkActionButtons();
+                    } else {
+                        showToast('❌ Gagal menghapus pelanggaran. Menggunakan penyimpanan lokal.', 'error');
+                        deleteFromLocalStorage(backendId);
+                        selectedViolations.delete(backendId);
+                        updateBulkActionButtons();
+                        showToast('✅ Data dihapus menggunakan penyimpanan lokal', 'success');
+                    }
+                } else {
+                    deleteFromLocalStorage(backendId);
+                    selectedViolations.delete(backendId);
+                    updateBulkActionButtons();
+                    showToast('✅ Pelanggaran berhasil dihapus!', 'success');
+                }
+            } catch (error) {
+                console.error('Error deleting violation:', error);
+                showToast('❌ Terjadi kesalahan saat menghapus data', 'error');
+            }
+        }
+
+        // Cancel single delete
+        function cancelSingleDelete(button) {
+            const actionCell = button.closest('td');
+            actionCell.innerHTML = actionCell.dataset.originalContent;
+        }
+
+        // Delete selected violations
+        async function deleteSelectedViolations() {
+            if (selectedViolations.size === 0) {
+                showToast('❌ Tidak ada data yang dipilih untuk dihapus', 'error');
+                return;
+            }
+
+            const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+            const deleteSelectedBtnText = document.getElementById('deleteSelectedBtnText');
+            const deleteSelectedLoader = document.getElementById('deleteSelectedLoader');
+
+            // Show loading
+            deleteSelectedBtn.disabled = true;
+            deleteSelectedBtnText.textContent = `Menghapus ${selectedViolations.size} data...`;
+            deleteSelectedLoader.classList.remove('hidden');
+
+            try {
+                const violationsToDelete = Array.from(selectedViolations).map(id => 
+                    currentData.find(v => v.__backendId === id)
+                ).filter(v => v !== undefined);
+
+                let successCount = 0;
+                let errorCount = 0;
+
+                for (const violation of violationsToDelete) {
+                    try {
+                        if (window.dataSdk && sdkInitialized) {
+                            const result = await window.dataSdk.delete(violation);
+                            if (result.isOk) {
+                                successCount++;
+                            } else {
+                                // Fallback to localStorage
+                                deleteFromLocalStorage(violation.__backendId);
+                                successCount++;
+                            }
+                        } else {
+                            deleteFromLocalStorage(violation.__backendId);
+                            successCount++;
+                        }
+                    } catch (error) {
+                        console.error('Error deleting violation:', error);
+                        errorCount++;
+                    }
+                }
+
+                // Clear selection
+                selectedViolations.clear();
+                updateBulkActionButtons();
+
+                // Show result
+                if (errorCount === 0) {
+                    showToast(`✅ Berhasil menghapus ${successCount} pelanggaran!`, 'success');
+                } else {
+                    showToast(`⚠️ ${successCount} berhasil dihapus, ${errorCount} gagal`, 'warning');
+                }
+
+            } catch (error) {
+                console.error('Error in bulk delete:', error);
+                showToast('❌ Terjadi kesalahan saat menghapus data', 'error');
+            } finally {
+                // Reset button
+                deleteSelectedBtn.disabled = false;
+                deleteSelectedBtnText.textContent = '🗑️ Hapus Terpilih (0)';
+                deleteSelectedLoader.classList.add('hidden');
+            }
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            let dataToAnalyze = currentData;
+            
+            // For parents, only analyze their child's data
+            if (userRole === 'parent') {
+                dataToAnalyze = currentData.filter(v => v.nama_siswa === parentStudentName);
+            }
+            
+            const totalViolations = dataToAnalyze.length;
+            const activeViolations = dataToAnalyze.filter(v => v.status === 'aktif').length;
+            const completedViolations = dataToAnalyze.filter(v => v.status === 'selesai').length;
+            const totalPoints = dataToAnalyze.reduce((sum, v) => sum + v.poin, 0);
+
+            document.getElementById('totalViolations').textContent = totalViolations;
+            document.getElementById('activeViolations').textContent = activeViolations;
+            document.getElementById('completedViolations').textContent = completedViolations;
+            document.getElementById('totalPoints').textContent = totalPoints;
+
+            // Check for sanctions if user is parent
+            if (userRole === 'parent' && parentStudentName && totalPoints > 0) {
+                checkSanctions(parentStudentName, totalPoints);
+            }
+
+            // Top violations
+            const violationCounts = {};
+            dataToAnalyze.forEach(v => {
+                violationCounts[v.jenis_pelanggaran] = (violationCounts[v.jenis_pelanggaran] || 0) + 1;
+            });
+
+            const topViolations = Object.entries(violationCounts)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5);
+
+            const topViolationsContainer = document.getElementById('topViolations');
+            topViolationsContainer.innerHTML = '';
+
+            if (topViolations.length === 0) {
+                topViolationsContainer.innerHTML = '<p class="text-white/70 text-sm">Belum ada data</p>';
+            } else {
+                topViolations.forEach(([violation, count]) => {
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between items-center py-2 border-b border-white/20 last:border-b-0';
+                    div.innerHTML = `
+                        <span class="text-sm text-white/80">${violation}</span>
+                        <span class="text-sm font-medium text-white">${count}x</span>
+                    `;
+                    topViolationsContainer.appendChild(div);
+                });
+            }
+
+            // Top students by points (only for admin)
+            const topStudentsContainer = document.getElementById('topStudents');
+            topStudentsContainer.innerHTML = '';
+
+            if (userRole === 'admin') {
+                const studentPoints = {};
+                currentData.forEach(v => {
+                    studentPoints[v.nama_siswa] = (studentPoints[v.nama_siswa] || 0) + v.poin;
+                });
+
+                const topStudents = Object.entries(studentPoints)
+                    .sort(([,a], [,b]) => b - a)
+                    .slice(0, 5);
+
+                if (topStudents.length === 0) {
+                    topStudentsContainer.innerHTML = '<p class="text-white/70 text-sm">Belum ada data</p>';
+                } else {
+                    topStudents.forEach(([student, points]) => {
+                        const div = document.createElement('div');
+                        div.className = 'flex justify-between items-center py-2 border-b border-white/20 last:border-b-0';
+                        div.innerHTML = `
+                            <span class="text-sm text-white/80">${student}</span>
+                            <span class="text-sm font-medium text-white">${points} poin</span>
+                        `;
+                        topStudentsContainer.appendChild(div);
+                    });
+                }
+            } else {
+                // For parents, show child's violation history
+                if (dataToAnalyze.length === 0) {
+                    topStudentsContainer.innerHTML = '<p class="text-gray-500 text-sm">Belum ada data pelanggaran</p>';
+                } else {
+                    const recentViolations = dataToAnalyze
+                        .sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal))
+                        .slice(0, 5);
+                    
+                    recentViolations.forEach(violation => {
+                        const div = document.createElement('div');
+                        div.className = 'flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0';
+                        div.innerHTML = `
+                            <span class="text-sm text-gray-700">${violation.jenis_pelanggaran}</span>
+                            <span class="text-sm font-medium text-gray-900">${formatDate(violation.tanggal)}</span>
+                        `;
+                        topStudentsContainer.appendChild(div);
+                    });
+                }
+            }
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active', 'border-indigo-500', 'text-indigo-600');
+                tab.classList.add('border-transparent', 'text-gray-500');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+
+            // Add active class to selected nav tab
+            const activeTab = document.querySelector(`[data-tab="${tabName}"]`);
+            activeTab.classList.add('active', 'border-indigo-500', 'text-indigo-600');
+            activeTab.classList.remove('border-transparent', 'text-gray-500');
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        // Show toast message
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 px-6 py-3 rounded-md text-white z-50 fade-in ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+            }`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                console.log('Initializing application...');
+                
+                // Initialize SDKs with proper error handling
+                await initElementSdk();
+                await initDataSdk();
+
+                // Populate student select for parents
+                const studentSelect = document.getElementById('studentSelect');
+                students.forEach(student => {
+                    const option = document.createElement('option');
+                    option.value = student;
+                    option.textContent = student;
+                    studentSelect.appendChild(option);
+                });
+
+                console.log('Application initialized successfully');
+            } catch (error) {
+                console.error('Error during application initialization:', error);
+                showToast('Kesalahan saat memuat aplikasi', 'error');
+            }
+
+            // Handle user type change
+            document.getElementById('userType').addEventListener('change', function() {
+                const userType = this.value;
+                const adminFields = document.getElementById('adminFields');
+                const parentFields = document.getElementById('parentFields');
+                
+                if (userType === 'admin') {
+                    adminFields.classList.remove('hidden');
+                    parentFields.classList.add('hidden');
+                    document.getElementById('username').required = true;
+                    document.getElementById('password').required = true;
+                    document.getElementById('studentSelect').required = false;
+                } else if (userType === 'parent') {
+                    adminFields.classList.add('hidden');
+                    parentFields.classList.remove('hidden');
+                    document.getElementById('username').required = false;
+                    document.getElementById('password').required = false;
+                    document.getElementById('studentSelect').required = true;
+                } else {
+                    adminFields.classList.add('hidden');
+                    parentFields.classList.add('hidden');
+                    document.getElementById('username').required = false;
+                    document.getElementById('password').required = false;
+                    document.getElementById('studentSelect').required = false;
+                }
+            });
+
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                isLoggedIn = false;
+                userRole = null;
+                parentStudentName = null;
+                document.getElementById('mainApp').classList.add('hidden');
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('loginForm').reset();
+                
+                // Reset form visibility
+                document.getElementById('adminFields').classList.add('hidden');
+                document.getElementById('parentFields').classList.add('hidden');
+                
+                // Reset UI elements
+                document.getElementById('searchInput').style.display = 'block';
+                document.getElementById('addTab').style.display = 'block';
+            });
+
+            // Navigation tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+
+            // Add violation form
+            document.getElementById('addViolationForm').addEventListener('submit', addViolation);
+
+            // Violation type change handlers
+            document.getElementById('violationType').addEventListener('change', function() {
+                handleViolationTypeChange(this, document.getElementById('violationPoints'));
+            });
+
+            document.getElementById('editViolationType').addEventListener('change', function() {
+                handleViolationTypeChange(this, document.getElementById('editViolationPoints'));
+            });
+
+            // Edit form
+            document.getElementById('editViolationForm').addEventListener('submit', updateViolation);
+
+            // Modal controls
+            document.getElementById('cancelEditBtn').addEventListener('click', function() {
+                document.getElementById('editModal').classList.add('hidden');
+            });
+
+            // Search and filter
+            document.getElementById('searchInput').addEventListener('input', renderViolationsTable);
+            document.getElementById('filterStatus').addEventListener('change', renderViolationsTable);
+
+            // Delete tab filters and actions
+            document.getElementById('deleteSearchInput').addEventListener('input', renderDeleteViolationsTable);
+            document.getElementById('deleteFilterStatus').addEventListener('change', renderDeleteViolationsTable);
+            document.getElementById('deleteFilterViolation').addEventListener('change', renderDeleteViolationsTable);
+            
+            // Bulk action buttons
+            document.getElementById('selectAllBtn').addEventListener('click', selectAllViolations);
+            document.getElementById('deselectAllBtn').addEventListener('click', deselectAllViolations);
+            document.getElementById('deleteSelectedBtn').addEventListener('click', deleteSelectedViolations);
+            document.getElementById('clearFiltersBtn').addEventListener('click', clearAllFilters);
+
+            // Rules modal controls
+            document.getElementById('showRulesBtn').addEventListener('click', function() {
+                document.getElementById('rulesModal').classList.remove('hidden');
+            });
+
+            document.getElementById('closeRulesBtn').addEventListener('click', function() {
+                document.getElementById('rulesModal').classList.add('hidden');
+            });
+
+            document.getElementById('closeRulesBtn2').addEventListener('click', function() {
+                document.getElementById('rulesModal').classList.add('hidden');
+            });
+
+            // Close rules modal when clicking outside
+            document.getElementById('rulesModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            // Close edit modal when clicking outside
+            document.getElementById('editModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+        });
+
+        // Global functions for onclick handlers
+        window.editViolation = editViolation;
+        window.deleteViolation = deleteViolation;
+        window.confirmDelete = confirmDelete;
+        window.cancelDelete = cancelDelete;
+        window.deleteSingleViolation = deleteSingleViolation;
+        window.confirmSingleDelete = confirmSingleDelete;
+        window.cancelSingleDelete = cancelSingleDelete;
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99e34e8ce24ffdf9',t:'MTc2MzA4OTczMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
